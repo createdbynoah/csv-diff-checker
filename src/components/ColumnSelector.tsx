@@ -14,7 +14,7 @@ const ColumnSelector: React.FC<ColumnSelectorProps> = ({ columns, onColumnSelect
   return (
     <div className="my-8 flex flex-col items-center">
       <label htmlFor="column-select" className="block text-sm font-medium text-gray-700 mb-2">
-        Select a column to use as the unique identifier for comparison:
+        Select a column to sort by:
       </label>
       <select
         id="column-select"

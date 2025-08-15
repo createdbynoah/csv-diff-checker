@@ -61,43 +61,56 @@ export default function Home() {
   };
 
   const performDiff = (column: string) => {
-    if (!column || data1.length === 0 || data2.length === 0) {
+    if (!column || (data1.length === 0 && data2.length === 0)) {
       return;
     }
 
-    const map1 = new Map(data1.map((row) => [row[column], row]));
-    const map2 = new Map(data2.map((row) => [row[column], row]));
+    const sortedData1 = [...data1].sort((a, b) => String(a[column]).localeCompare(String(b[column])));
+    const sortedData2 = [...data2].sort((a, b) => String(a[column]).localeCompare(String(b[column])));
 
     const newDiffs: DiffRow[] = [];
+    let i = 0;
+    let j = 0;
 
-    // Check for modifications and removals
-    map1.forEach((row1, key) => {
-      const row2 = map2.get(key);
-      if (row2) {
-        const changes: { [key: string]: { oldValue: any; newValue: any } } = {};
-        let modified = false;
-        headers.forEach(header => {
-          if (row1[header] !== row2[header]) {
-            modified = true;
-            changes[header] = { oldValue: row1[header], newValue: row2[header] };
+    while (i < sortedData1.length || j < sortedData2.length) {
+      const row1 = sortedData1[i];
+      const row2 = sortedData2[j];
+      const key1 = row1 ? row1[column] : null;
+      const key2 = row2 ? row2[column] : null;
+
+      if (i < sortedData1.length && j < sortedData2.length) {
+        if (key1 < key2) {
+          newDiffs.push({ key: key1, data: row1, status: 'removed' });
+          i++;
+        } else if (key1 > key2) {
+          newDiffs.push({ key: key2, data: row2, status: 'added' });
+          j++;
+        } else { // keys are equal
+          const changes: { [key: string]: { oldValue: any; newValue: any } } = {};
+          let modified = false;
+          headers.forEach(header => {
+            if (row1[header] !== row2[header]) {
+              modified = true;
+              changes[header] = { oldValue: row1[header], newValue: row2[header] };
+            }
+          });
+          if (modified) {
+            newDiffs.push({ key: key1, data: row2, status: 'modified', changes });
           }
-        });
-        if (modified) {
-          newDiffs.push({ key, data: row2, status: 'modified', changes });
+          i++;
+          j++;
         }
-        map2.delete(key);
-      } else {
-        newDiffs.push({ key, data: row1, status: 'removed' });
+      } else if (i < sortedData1.length) {
+        newDiffs.push({ key: key1, data: row1, status: 'removed' });
+        i++;
+      } else if (j < sortedData2.length) {
+        newDiffs.push({ key: key2, data: row2, status: 'added' });
+        j++;
       }
-    });
+    }
 
-    // Check for additions
-    map2.forEach((row2, key) => {
-      newDiffs.push({ key, data: row2, status: 'added' });
-    });
-
-    if (newDiffs.length === 0) {
-        toast.success("The two CSV files are identical.");
+    if (newDiffs.length === 0 && data1.length > 0 && data2.length > 0) {
+      toast.success("The two CSV files are identical.");
     }
 
     setDiffs(newDiffs);
@@ -109,7 +122,7 @@ export default function Home() {
       <header className="text-center mb-12">
         <h1 className="text-4xl font-bold text-gray-800">CSV Diff Checker</h1>
         <p className="text-lg text-gray-600 mt-2">
-          Upload two CSV files, select a key column, and see the differences.
+          Upload two CSV files, select a column to sort by, and see the differences.
         </p>
       </header>
 
