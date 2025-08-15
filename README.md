@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CSV Diff Checker
 
-## Getting Started
+A powerful web application for comparing CSV files with advanced configuration options.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Multi-column sorting** for precise row matching
+- **Composite key generation** for complex datasets
+- **Advanced comparison options** (case sensitivity, whitespace handling)
+- **Smart column suggestions** based on data analysis
+- **Visual diff display** with color-coded changes
+- **Flexible configuration** for various use cases
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quick Start
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Start the development server: `npm run dev`
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+1. **Upload Files**: Select two CSV files to compare
+2. **Configure Options**: Choose sort columns, key columns, and comparison settings
+3. **Compare**: Click "Compare Files" to see the differences
+4. **Review Results**: View added, removed, and modified rows in the results table
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Diff Strategies Guide](./docs/CSV_DIFF_STRATEGIES.md) - Comprehensive guide to CSV comparison strategies
+- [Original README](./docs/README.md) - Next.js project information
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Technology Stack
 
-## Deploy on Vercel
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **PapaParse** - CSV parsing
+- **React Hot Toast** - Notifications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contributions are welcome! Please read the documentation in the `docs/` directory for implementation details.
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
